@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 const NAV = [
   { to: '/', label: 'Tổng quan' },
   { to: '/topics', label: 'Chủ đề' },
+  { to: '/context', label: 'Ngữ cảnh (VI→EN)' },
   { to: '/study', label: 'Học (SRS)' },
   { to: '/photo', label: 'Mô tả ảnh' },
   { to: '/cycle', label: 'Chu trình 7 ngày' },

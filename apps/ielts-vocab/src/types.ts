@@ -37,6 +37,23 @@ export interface ContextSentence {
   vi: string;
 }
 
+/** One reference sentence tab for a situational context scenario */
+export interface ContextModelSentence {
+  en: string;
+  viSmall: string;
+}
+
+/** Vietnamese situational prompt → learner produces English; hints are partial cues only */
+export interface ContextScenario {
+  id: string;
+  labelVi: string;
+  labelEn: string;
+  topicTag?: TopicId;
+  promptVi: string;
+  hints: string[];
+  modelSentences: ContextModelSentence[];
+}
+
 export interface VocabItem {
   id: string;
   topic: TopicId;
@@ -80,6 +97,12 @@ export interface CycleDayCheck {
   day: number;
   completed: boolean;
   note: string;
+}
+
+export interface ContextDraftRow {
+  scenarioId: string;
+  userEn: string;
+  updatedAt: string;
 }
 
 export interface AppExportV1 {
