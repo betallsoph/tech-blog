@@ -1,0 +1,173 @@
+import { useEffect, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import {
+  CONTEXT_SCENARIOS,
+  DEFAULT_SCENARIO_ID,
+  type ContextScenario,
+} from '../data/contextScenarios';
+import { TOPICS } from '../types';
+import { db } from '../db/database';
+
+type Pane = 'produce' | 'study';
+
+export function ContextPage() {
+  const [scenarioId, setScenarioId] = useState(DEFAULT_SCENARIO_ID);
+  const [pane, setPane] = useState<Pane>('produce');
+  const [sentenceTab, setSentenceTab] = useState(0);
+
+  const scenario = CONTEXT_SCENARIOS.find((s) => s.id === scenarioId) ?? CONTEXT_SCENARIOS[0]!;
+
+  const row = useLiveQuery(() => db.contextDrafts.get(scenarioId), [scenarioId]);
+  const [draft, setDraft] = useState('');
+
+  useEffect(() => {
+    setDraft(row?.userEn ?? '');
+  }, [row?.userEn, scenarioId]);
+
+  useEffect(() => {
+    setSentenceTab(0);
+  }, [scenarioId]);
+
+  const topicLabel = TOPICS.find((t) => t.id === scenario.topic)?.labelVi ?? scenario.topic;
+
+  async function save() {
+    await db.contextDrafts.put({
+      scenarioId,
+      userEn: draft,
+      updatedAt: new Date().toISOString(),
+    });
+  }
+
+  return (
+    <>
+      <h1>Ngữ cảnh (VI → EN)</h1>
+      <p className="muted">
+        Đọc tình huống tiếng Việt, viết phản hồi tiếng Anh — sau đó mở tab câu mẫu để đối chiếu. Không có chấm điểm tự động.
+      </p>
+
+      <label className="muted photo-picker-label" htmlFor="scenario-select">
+        Chọn tình huống
+      </label>
+      <div className="photo-tabs" role="tablist" aria-label="Chọn ngữ cảnh">
+        {CONTEXT_SCENARIOS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={s.id === scenarioId}
+            className={s.id === scenarioId ? 'active' : undefined}
+            onClick={() => setScenarioId(s.id)}
+          >
+            {shortTabLabel(s)}
+          </button>
+        ))}
+      </div>
+      <select
+        id="scenario-select"
+        className="photo-select"
+        value={scenarioId}
+        onChange={(e) => setScenarioId(e.target.value)}
+        aria-label="Chọn tình huống (danh sách)"
+      >
+        {CONTEXT_SCENARIOS.map((s) => (
+          <option key={s.id} value={s.id}>
+            {shortTabLabel(s)} · {TOPICS.find((t) => t.id === s.topic)?.labelVi}
+          </option>
+        ))}
+      </select>
+
+      <div className="card">
+        <p className="muted" style={{ margin: '0 0 0.5rem' }}>
+          Chủ đề: <strong>{topicLabel}</strong>
+          {scenario.focusLemmas.length > 0 && (
+            <span>
+              {' '}
+              · Gợi ý từ: {scenario.focusLemmas.join(', ')}
+            </span>
+          )}
+        </p>
+        <h2>Tình huống</h2>
+        <p className="situation-vi">{scenario.situationVi}</p>
+      </div>
+
+      <div className="tabs" role="tablist" aria-label="Chế độ học ngữ cảnh">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={pane === 'produce'}
+          className={pane === 'produce' ? 'active' : undefined}
+          onClick={() => setPane('produce')}
+        >
+          Viết tiếng Anh
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={pane === 'study'}
+          className={pane === 'study' ? 'active' : undefined}
+          onClick={() => setPane('study')}
+        >
+          Câu mẫu
+        </button>
+      </div>
+
+      {pane === 'produce' ? (
+        <div className="card">
+          <p className="muted">{scenario.promptVi}</p>
+          <label htmlFor="context-user-en">Bản nháp của bạn (tiếng Anh)</label>
+          <textarea
+            id="context-user-en"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder="Write your response in English…"
+          />
+          <p style={{ marginTop: '0.75rem' }}>
+            <button type="button" className="primary" onClick={() => void save()}>
+              Lưu bản nháp
+            </button>
+            {row?.updatedAt && (
+              <span className="muted" style={{ marginLeft: '0.75rem' }}>
+                Lưu lần cuối: {new Date(row.updatedAt).toLocaleString('vi-VN')}
+              </span>
+            )}
+          </p>
+        </div>
+      ) : (
+        <div className="card">
+          <p className="muted">Chọn từng câu mẫu để đọc EN và ghi chú VI ngắn bên dưới.</p>
+          <div className="tabs" role="tablist" aria-label="Câu mẫu theo tab">
+            {scenario.modelSentences.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={sentenceTab === i}
+                className={sentenceTab === i ? 'active' : undefined}
+                onClick={() => setSentenceTab(i)}
+              >
+                Câu {i + 1}
+              </button>
+            ))}
+          </div>
+          <StudySentence sentence={scenario.modelSentences[sentenceTab]!} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function StudySentence({ sentence }: { sentence: { en: string; vi: string } }) {
+  return (
+    <div className="context-model-block">
+      <p className="en-line">{sentence.en}</p>
+      <p className="vi-line">{sentence.vi}</p>
+    </div>
+  );
+}
+
+function shortTabLabel(s: ContextScenario): string {
+  const topic = TOPICS.find((t) => t.id === s.topic)?.labelVi ?? '';
+  const dash = s.id.split('-').slice(1).join(' ');
+  const abbr = dash.length > 14 ? `${dash.slice(0, 12)}…` : dash;
+  return `${topic.slice(0, 3)} · ${abbr}`;
+}

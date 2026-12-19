@@ -306,3 +306,16 @@ textarea {
   background: #fee2e2;
   color: #991b1b;
 }
+
+.situation-vi {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin: 0;
+  color: #111827;
+}
+
+.context-model-block {
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--border);
+  margin-top: 0.75rem;
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { ensureSeeded } from './db/database';
+import { ContextPage } from './pages/ContextPage';
 import { CyclePage } from './pages/CyclePage';
 import { DataPage } from './pages/DataPage';
 import { HomePage } from './pages/HomePage';
@@ -30,6 +31,7 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="topics" element={<TopicsPage />} />
         <Route path="topics/:topicId" element={<TopicsPage />} />
+        <Route path="context" element={<ContextPage />} />
         <Route path="study" element={<StudyPage />} />
         <Route path="photo" element={<PhotoPage />} />
         <Route path="cycle" element={<CyclePage />} />

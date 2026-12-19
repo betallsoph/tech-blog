@@ -82,6 +82,12 @@ export interface CycleDayCheck {
   note: string;
 }
 
+export interface ContextDraftRow {
+  scenarioId: string;
+  userEn: string;
+  updatedAt: string;
+}
+
 export interface AppExportV1 {
   version: 1;
   exportedAt: string;
