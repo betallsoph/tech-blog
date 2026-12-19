@@ -166,10 +166,71 @@ textarea {
   margin-bottom: 0.35rem;
 }
 
+.photo-picker-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.photo-tabs {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.photo-tabs button {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.photo-tabs button.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.photo-select {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--card);
+}
+
+@media (max-width: 639px) {
+  .photo-tabs {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .photo-select,
+  .photo-picker-label {
+    display: none;
+  }
+}
+
 .photo-wrap img {
   max-width: 100%;
+  height: auto;
   border-radius: 8px;
   border: 1px solid var(--border);
+}
+
+.photo-credit {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.photo-credit a {
+  color: var(--muted);
 }
 
 .cycle-grid {
