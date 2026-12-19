@@ -65,4 +65,4 @@ export const PHOTO_MODES: PhotoModeConfig[] = [
   },
 ];
 
-export const PRACTICE_IMAGE = '/practice-scene.svg';
+export const PRACTICE_IMAGE = `${import.meta.env.BASE_URL}practice-scene.svg`;

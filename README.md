@@ -8,6 +8,8 @@ Vite + React + TypeScript + Dexie app: academic vocabulary by topic, SRS (SM-2) 
 
 **Location:** [`apps/ielts-vocab/`](apps/ielts-vocab/)
 
+**Live app:** [https://betallsoph.github.io/tech-blog/](https://betallsoph.github.io/tech-blog/) (GitHub Pages)
+
 ### Run locally
 
 ```bash
