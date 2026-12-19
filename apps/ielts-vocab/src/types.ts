@@ -100,3 +100,9 @@ export interface AppExportV2 {
 }
 
 export type AppExport = AppExportV1 | AppExportV2;
+
+export interface ContextAttemptRow {
+  scenarioId: string;
+  attemptEn: string;
+  updatedAt: string;
+}

@@ -306,3 +306,120 @@ textarea {
   background: #fee2e2;
   color: #991b1b;
 }
+
+.scenario-picker {
+  margin-bottom: 1rem;
+}
+
+.scenario-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.scenario-counter {
+  font-size: 0.9rem;
+}
+
+.scenario-select-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.scenario-select {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--card);
+}
+
+.scenario-chips {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  flex-wrap: nowrap;
+}
+
+.scenario-chips button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .scenario-chips {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .scenario-select,
+  .scenario-select-label {
+    display: none;
+  }
+}
+
+.context-page-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .context-page-layout {
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 320px);
+    align-items: start;
+  }
+}
+
+.context-instruction {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.context-vi {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+  color: #111827;
+}
+
+.context-hints {
+  padding: 0.65rem 1rem;
+}
+
+.context-hints summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style-position: outside;
+}
+
+.hint-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.hint-list li {
+  margin-bottom: 0.35rem;
+}
+
+.context-models-title {
+  font-size: 1rem;
+  margin: 0 0 0.65rem;
+}
+
+.context-model-tabs {
+  margin-bottom: 0.75rem;
+}
+
+.context-model-body {
+  padding-top: 0.25rem;
+}

@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import type { CycleDayCheck, PhotoModeId, PhotoNoteRow, SrsCard } from '../types';
+import type { ContextAttemptRow, CycleDayCheck, PhotoModeId, PhotoNoteRow, SrsCard } from '../types';
 import { photoNoteId } from '../types';
 import { bundledVocab } from '../data/bundledVocab';
 import { DEFAULT_PHOTO_ID, PHOTO_GALLERY, PHOTO_MODES } from '../data/photoPrompts';
@@ -11,6 +11,7 @@ export class VocabDatabase extends Dexie {
   srsCards!: Table<SrsCard, string>;
   photoNotes!: Table<PhotoNoteRow, string>;
   cycleChecks!: Table<CycleDayCheck, number>;
+  contextAttempts!: Table<ContextAttemptRow, string>;
   meta!: Table<{ key: string; value: string }, string>;
 
   constructor() {
@@ -53,6 +54,13 @@ export class VocabDatabase extends Dexie {
           });
         }
       });
+    this.version(3).stores({
+      srsCards: 'itemId',
+      photoNotes: 'id, photoId, modeId',
+      cycleChecks: 'day',
+      contextAttempts: 'scenarioId',
+      meta: 'key',
+    });
   }
 }
 
