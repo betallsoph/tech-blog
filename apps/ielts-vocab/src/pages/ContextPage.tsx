@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import {
-  CONTEXT_SCENARIOS,
-  DEFAULT_SCENARIO_ID,
-  type ContextScenario,
-} from '../data/contextScenarios';
+import { CONTEXT_SCENARIOS } from '../data/contextScenarios';
+import type { ContextModelSentence } from '../types';
 import { TOPICS } from '../types';
 import { db } from '../db/database';
 
 type Pane = 'produce' | 'study';
+
+const DEFAULT_SCENARIO_ID = CONTEXT_SCENARIOS[0]!.id;
 
 export function ContextPage() {
   const [scenarioId, setScenarioId] = useState(DEFAULT_SCENARIO_ID);
@@ -28,7 +27,9 @@ export function ContextPage() {
     setSentenceTab(0);
   }, [scenarioId]);
 
-  const topicLabel = TOPICS.find((t) => t.id === scenario.topic)?.labelVi ?? scenario.topic;
+  const topicLabel = scenario.topicTag
+    ? (TOPICS.find((t) => t.id === scenario.topicTag)?.labelVi ?? scenario.topicTag)
+    : null;
 
   async function save() {
     await db.contextDrafts.put({
@@ -58,7 +59,7 @@ export function ContextPage() {
             className={s.id === scenarioId ? 'active' : undefined}
             onClick={() => setScenarioId(s.id)}
           >
-            {shortTabLabel(s)}
+            {s.labelVi}
           </button>
         ))}
       </div>
@@ -71,23 +72,24 @@ export function ContextPage() {
       >
         {CONTEXT_SCENARIOS.map((s) => (
           <option key={s.id} value={s.id}>
-            {shortTabLabel(s)} · {TOPICS.find((t) => t.id === s.topic)?.labelVi}
+            {s.labelVi}
+            {s.topicTag ? ` · ${TOPICS.find((t) => t.id === s.topicTag)?.labelVi}` : ''}
           </option>
         ))}
       </select>
 
       <div className="card">
         <p className="muted" style={{ margin: '0 0 0.5rem' }}>
-          Chủ đề: <strong>{topicLabel}</strong>
-          {scenario.focusLemmas.length > 0 && (
-            <span>
-              {' '}
-              · Gợi ý từ: {scenario.focusLemmas.join(', ')}
-            </span>
+          {topicLabel && (
+            <>
+              Chủ đề: <strong>{topicLabel}</strong>
+              {' · '}
+            </>
           )}
+          <span>{scenario.labelEn}</span>
         </p>
         <h2>Tình huống</h2>
-        <p className="situation-vi">{scenario.situationVi}</p>
+        <p className="situation-vi">{scenario.promptVi}</p>
       </div>
 
       <div className="tabs" role="tablist" aria-label="Chế độ học ngữ cảnh">
@@ -113,7 +115,16 @@ export function ContextPage() {
 
       {pane === 'produce' ? (
         <div className="card">
-          <p className="muted">{scenario.promptVi}</p>
+          {scenario.hints.length > 0 && (
+            <>
+              <h2>Gợi ý (không chấm điểm)</h2>
+              <ul className="prompt-list">
+                {scenario.hints.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </>
+          )}
           <label htmlFor="context-user-en">Bản nháp của bạn (tiếng Anh)</label>
           <textarea
             id="context-user-en"
@@ -134,7 +145,7 @@ export function ContextPage() {
         </div>
       ) : (
         <div className="card">
-          <p className="muted">Chọn từng câu mẫu để đọc EN và ghi chú VI ngắn bên dưới.</p>
+          <p className="muted">Chọn từng tab để đọc câu mẫu tiếng Anh; dòng tiếng Việt ngắn nằm bên dưới.</p>
           <div className="tabs" role="tablist" aria-label="Câu mẫu theo tab">
             {scenario.modelSentences.map((_, i) => (
               <button
@@ -156,18 +167,11 @@ export function ContextPage() {
   );
 }
 
-function StudySentence({ sentence }: { sentence: { en: string; vi: string } }) {
+function StudySentence({ sentence }: { sentence: ContextModelSentence }) {
   return (
     <div className="context-model-block">
       <p className="en-line">{sentence.en}</p>
-      <p className="vi-line">{sentence.vi}</p>
+      <p className="vi-line vi-small">{sentence.viSmall}</p>
     </div>
   );
-}
-
-function shortTabLabel(s: ContextScenario): string {
-  const topic = TOPICS.find((t) => t.id === s.topic)?.labelVi ?? '';
-  const dash = s.id.split('-').slice(1).join(' ');
-  const abbr = dash.length > 14 ? `${dash.slice(0, 12)}…` : dash;
-  return `${topic.slice(0, 3)} · ${abbr}`;
 }

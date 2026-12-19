@@ -1,406 +1,467 @@
-import type { ContextSentence, TopicId } from '../types';
-
-export interface ContextScenario {
-  id: string;
-  topic: TopicId;
-  /** Tình huống tiếng Việt — học viên phản hồi bằng tiếng Anh */
-  situationVi: string;
-  /** Gợi ý ngắn (không chấm điểm) */
-  promptVi: string;
-  modelSentences: ContextSentence[];
-  /** Lemma gợi ý từ bank chủ đề (tham khảo) */
-  focusLemmas: string[];
-}
+import type { ContextScenario } from '../types';
 
 export const CONTEXT_SCENARIOS: ContextScenario[] = [
   {
-    id: 'edu-lecture-late',
-    topic: 'education',
-    situationVi:
-      'Bạn là sinh viên; tiết học đã bắt đầu nhưng bạn vừa vào phòng vì tắc đường. Giảng viên nhìn bạn và gật đầu cho bạn ngồi.',
-    promptVi: 'Viết 2–3 câu tiếng Anh: xin lỗi ngắn gọn và nói bạn sẽ cố gắng theo kịp bài.',
+    id: 'dog-chase-alley',
+    labelVi: 'Chó đuổi trên hẻm',
+    labelEn: 'Dog chase in an alley',
+    topicTag: 'cities',
+    promptVi:
+      'Chiều mưa nhẹ, một con chó lông vàng không xích cổ bất ngờ lao ra từ cổng nhà, sủa om sòm và đuổi theo thằng bé đang cầm túi bánh mì chạy ngược ra đầu hẻm. Hai bà hàng xóm la hét, mọi người dừng xe máy nhìn. Hãy kể lại cảnh này bằng tiếng Anh như đang mô tả cho bạn nghe.',
+    hints: [
+      'Mở đầu: Suddenly / Out of nowhere + past continuous (was walking…)',
+      'Cụm: off the leash, bark furiously, sprint after, clutch a bag of…',
+      'Kết: everyone froze / onlookers stared — không cần bình luận dài',
+    ],
     modelSentences: [
       {
-        en: 'I apologise for arriving late; heavy traffic delayed me on the way to campus.',
-        vi: 'Xin lỗi vì đến muộn; tắc đường khiến tôi trễ trên đường tới trường.',
+        en: 'It was a drizzly afternoon, and the narrow alley smelled of wet concrete and frying oil.',
+        viSmall: 'Chiều mưa phùn, hẻm hẹp.',
       },
       {
-        en: 'I will catch up with the lecture notes and avoid disrupting the class again.',
-        vi: 'Tôi sẽ bù ghi chú và tránh làm gián đoạn lớp lần nữa.',
+        en: 'A golden retriever dashed out of a half-open gate without a leash, barking at the top of its lungs.',
+        viSmall: 'Chó vàng lao cổng, sủa rất to.',
       },
       {
-        en: 'Universities are increasingly adopting learner-centred pedagogy in large seminars.',
-        vi: 'Các trường đại học ngày càng áp dụng sư phạm lấy người học làm trung tâm trong các buổi seminar lớn.',
+        en: 'A little boy who had been clutching a paper bag of banh mi broke into a run towards the mouth of the alley.',
+        viSmall: 'Bé cầm bánh mì chạy ra đầu hẻm.',
+      },
+      {
+        en: 'Two neighbours shouted from their balconies, but the dog showed no sign of slowing down.',
+        viSmall: 'Hàng xóm la nhưng chó không dừng.',
+      },
+      {
+        en: 'Several motorbike riders pulled over and watched the chase unfold in awkward silence.',
+        viSmall: 'Người đi đường dừng xe nhìn.',
       },
     ],
-    focusLemmas: ['pedagogy', 'literacy', 'curriculum'],
   },
   {
-    id: 'edu-group-project',
-    topic: 'education',
-    situationVi:
-      'Nhóm bạn được giao bài thuyết trình về digital literacy; một thành viên chưa gửi phần việc.',
-    promptVi: 'Viết tin nhắn (tiếng Anh) nhắc nhẹ nhàng deadline và đề xuất chia việc rõ hơn.',
+    id: 'street-argument-parking',
+    labelVi: 'Cãi nhau đỗ xe',
+    labelEn: 'Street argument over parking',
+    topicTag: 'cities',
+    promptVi:
+      'Hai người đàn ông trung niên đứng giữa lề đường cãi nhau dữ dội vì chiếc ô tô nhỏ chắn ngang chỗ họ hay đỗ. Một người chỉ tay vào biển số, người kia quát lại, giọng ngày càng cao, trong khi xe sau bấm còi liên tục. Mô tả tình huống bằng tiếng Anh.',
+    hints: [
+      'Cấu trúc: One man… while the other…',
+      'Từ: blocked the spot, gesture angrily, honk impatiently',
+      'Giữ neutral — mô tả hành động, tránh phán xét ai đúng',
+    ],
     modelSentences: [
       {
-        en: 'Could you share your section by Friday so we can rehearse our presentation?',
-        vi: 'Bạn gửi phần của mình trước thứ Sáu để nhóm tập thuyết trình được chứ?',
+        en: 'A minor dispute over a parking space had escalated into a heated argument in the middle of the pavement.',
+        viSmall: 'Cãi vì chỗ đỗ leo thang.',
       },
       {
-        en: 'Digital literacy skills are now emphasised in every faculty.',
-        vi: 'Kỹ năng số được nhấn mạnh ở mọi khoa.',
+        en: 'One middle-aged man was jabbing his finger at a licence plate on a compact car that was parked at an awkward angle.',
+        viSmall: 'Chỉ tay vào biển số.',
       },
       {
-        en: 'A clear division of tasks would help us meet the submission deadline.',
-        vi: 'Chia việc rõ sẽ giúp nhóm nộp đúng hạn.',
+        en: 'His opponent cupped his hands around his mouth and yelled back, his voice rising with every sentence.',
+        viSmall: 'Quát lại, giọng cao dần.',
+      },
+      {
+        en: 'Behind them, a line of vehicles had formed, and irritated drivers leaned on their horns.',
+        viSmall: 'Xe sau bấm còi.',
+      },
+      {
+        en: 'Passers-by slowed down but kept a safe distance, filming discreetly on their phones.',
+        viSmall: 'Người qua đường quay clip.',
       },
     ],
-    focusLemmas: ['literacy', 'deadline'],
   },
   {
-    id: 'env-river-pollution',
-    topic: 'environment',
-    situationVi:
-      'Bạn đi dạo bên sông và thấy rác nhựa dính ở bờ; có biển báo cấm xả thải nhưng mùi hơi hôi vẫn có.',
-    promptVi: 'Mô tả ngắn hiện trạng và nêu một hệ quả có thể (may/might).',
+    id: 'classroom-group-presentation',
+    labelVi: 'Lớp học — thuyết trình nhóm',
+    labelEn: 'Classroom group presentation',
+    topicTag: 'education',
+    promptVi:
+      'Trong lớp học đại học, nhóm sinh viên đang thuyết trình về biến đổi khí hậu. Một bạn run tay cầm remote, slide tiếp theo bị lỗi, cô giáo nhíu mày nhẹ, vài bạn ở hàng sau thì thầm. Bạn ngồi cạnh cố gắng giải thích phần đồ thị khi bạn kia im bặt. Kể lại cảnh này bằng tiếng Anh.',
+    hints: [
+      'was/were + V-ing cho bối cảnh lớp học',
+      'stumble over words, the next slide failed to load, mutter in the back row',
+      'Câu cuối: teammate stepped in — showed teamwork under pressure',
+    ],
     modelSentences: [
       {
-        en: 'Plastic waste has accumulated along the riverbank despite warning signs.',
-        vi: 'Rác nhựa tích tụ dọc bờ sông dù đã có biển cảnh báo.',
+        en: 'A university seminar room was packed with students listening to a group presentation on climate change.',
+        viSmall: 'Lớp đông, đề tài khí hậu.',
       },
       {
-        en: 'The stagnant water might indicate untreated discharge upstream.',
-        vi: 'Nước đứng có thể cho thấy nước thải chưa xử lý từ thượng nguồn.',
+        en: 'The speaker at the front was gripping the clicker so tightly that his hands were visibly shaking.',
+        viSmall: 'Run tay cầm remote.',
       },
       {
-        en: 'Policymakers must address carbon emissions from industrial clusters near waterways.',
-        vi: 'Nhà hoạch định phải xử lý khí thải carbon từ các cụm công nghiệp ven sông.',
+        en: 'When the next slide refused to appear on the projector, the lecturer frowned slightly but said nothing.',
+        viSmall: 'Slide lỗi, cô nhíu mày.',
+      },
+      {
+        en: 'A few students in the back row exchanged whispers and stifled giggles behind their notebooks.',
+        viSmall: 'Hàng sau thì thầm.',
+      },
+      {
+        en: 'His teammate leaned in and calmly walked the audience through the graph that was still on screen.',
+        viSmall: 'Bạn cạnh giải thích đồ thị.',
       },
     ],
-    focusLemmas: ['emissions', 'sustainable', 'pollution'],
   },
   {
-    id: 'env-recycling-office',
-    topic: 'environment',
-    situationVi:
-      'Văn phòng công ty vừa đặt thùng phân loại rác nhưng đồng nghiệp vẫn vứt ly nhựa vào thùng giấy.',
-    promptVi: 'Viết 2 câu đề xuất giải pháp văn minh (tiếng Anh).',
+    id: 'hospital-waiting-room',
+    labelVi: 'Phòng chờ bệnh viện',
+    labelEn: 'Hospital waiting room',
+    topicTag: 'health',
+    promptVi:
+      'Sáng sớm, phòng chờ khoa nội đông nghẹt. Một cụ già ngồi ghế băng, ôm hồ sơ, thỉnh thoảng nhìn cửa phòng khám. Cạnh cụ là người phụ nữ trẻ bồng em bé quấy khóc, y tá gọi số nhưng tiếng loa bị rè. Mô tả không khí và chi tiết bằng tiếng Anh.',
+    hints: [
+      'Atmosphere: fluorescent lighting, weary faces, hum of conversation',
+      'Cụm: clutch a folder of medical records, a fretful baby, crackling PA system',
+      'Không bịa chẩn đoán — chỉ quan sát',
+    ],
     modelSentences: [
       {
-        en: 'Clear labels on each bin would encourage sustainable habits in the workplace.',
-        vi: 'Nhãn rõ trên từng thùng sẽ khuyến khích thói quen bền vững ở nơi làm việc.',
+        en: 'By mid-morning the internal-medicine waiting area was already overcrowded and uncomfortably warm.',
+        viSmall: 'Phòng chờ đông, nóng.',
       },
       {
-        en: 'A short reminder email might reduce contamination of recyclable paper.',
-        vi: 'Email nhắc ngắn có thể giảm lẫn rác vào giấy tái chế.',
+        en: 'An elderly man sat on a vinyl bench, hugging a thick folder of test results to his chest.',
+        viSmall: 'Cụ ôm hồ sơ.',
+      },
+      {
+        en: 'He kept glancing at the consulting-room door whenever footsteps approached the corridor.',
+        viSmall: 'Nhìn cửa phòng khám.',
+      },
+      {
+        en: 'Beside him, a young mother rocked a fretful infant who began to wail despite her gentle humming.',
+        viSmall: 'Em bé quấy khóc.',
+      },
+      {
+        en: 'A nurse called the next ticket number, but the announcement broke up through a crackling loudspeaker.',
+        viSmall: 'Loa gọi số bị rè.',
       },
     ],
-    focusLemmas: ['sustainable', 'recycle'],
   },
   {
-    id: 'tech-remote-work',
-    topic: 'technology',
-    situationVi:
-      'Cuộc họp trực tuyến bị gián đoạn vì mạng nhà bạn chập chờn; sếp hỏi bạn có nghe được phần kế hoạch quý không.',
-    promptVi: 'Trả lời lịch sự: giải thích sự cố và xác nhận bạn sẽ đọc lại bản ghi.',
+    id: 'airport-delayed-flight',
+    labelVi: 'Sân bay — chuyến bay trễ',
+    labelEn: 'Airport delayed flight',
+    topicTag: 'cities',
+    promptVi:
+      'Ở ga quốc tế, bảng điện tử nhấp nháy chữ DELAYED màu đỏ. Hành khách xếp hàng dài trước quầy, một ông lớn tuổi ngồi sàn giữ ghế, cô nhân viên mệt mỏi giải thích bằng tiếng Anh lẫn tiếng Việt. Vali ngổn ngang, trẻ con chạy qua chạy lại. Hãy mô tả cảnh bằng tiếng Anh.',
+    hints: [
+      'Flash / blink in red: DELAYED; queue snaked past the counters',
+      'exhausted staff member, relay the same apology, scatter of suitcases',
+      'Từ IELTS: disruptions, frustrated passengers',
+    ],
     modelSentences: [
       {
-        en: 'My connection dropped briefly, but I am back online now.',
-        vi: 'Mạng của tôi rớt chốc lát nhưng giờ đã vào lại.',
+        en: 'The departure boards were flashing red with delay notices, sending a ripple of frustration through the terminal.',
+        viSmall: 'Bảng báo trễ, hành khách bực.',
       },
       {
-        en: 'I will review the recording to confirm the quarterly rollout schedule.',
-        vi: 'Tôi sẽ xem lại bản ghi để nắm lịch triển khai quý.',
+        en: 'Queues snaked past several check-in desks as passengers clutched boarding passes and checked their watches.',
+        viSmall: 'Hàng dài trước quầy.',
       },
       {
-        en: 'Artificial intelligence tools can automate routine reporting tasks.',
-        vi: 'Công cụ AI có thể tự động hóa báo cáo thường nhật.',
+        en: 'An older traveller had slumped onto the polished floor, using his carry-on as a makeshift backrest.',
+        viSmall: 'Ông ngồi sàn giữ ghế.',
+      },
+      {
+        en: 'A worn-out airline agent repeated the same explanation in slow English and rapid Vietnamese.',
+        viSmall: 'Nhân viên giải thích song ngữ.',
+      },
+      {
+        en: 'Meanwhile, unattended suitcases lay scattered while toddlers darted between rows of seats.',
+        viSmall: 'Vali ngổn, trẻ chạy.',
       },
     ],
-    focusLemmas: ['artificial intelligence', 'automation'],
   },
   {
-    id: 'tech-privacy-settings',
-    topic: 'technology',
-    situationVi:
-      'Ứng dụng mới yêu cầu quyền truy cập danh bạ và vị trí; bạn muốn dùng app nhưng lo ngại dữ liệu.',
-    promptVi: 'Viết 2 câu nêu quan ngại và một yêu cầu minh bạch (tiếng Anh).',
+    id: 'beach-plastic-pollution',
+    labelVi: 'Bãi biển — rác nhựa',
+    labelEn: 'Beach plastic pollution',
+    topicTag: 'environment',
+    promptVi:
+      'Sau đêm lễ hội, bãi biển lúc bình minh tràn ngập chai nhựa, que xiên và túi nilon vướng vào rặng dừa. Một nhóm tình nguyện viên mang găng tay và túi to đi nhặt rác, sóng vỗ nhẹ đưa thêm mảnh vụn vào bờ. Mô tả cảnh và vấn đề môi trường bằng tiếng Anh (quan sát + ý nghĩa ngắn).',
+    hints: [
+      'litter-strewn shoreline, single-use plastics, tangled in palm roots',
+      'volunteers in gloves, at first light / at dawn',
+      'Câu diễn giải: suggests a lack of… / highlights the scale of…',
+    ],
     modelSentences: [
       {
-        en: 'I am concerned about how my personal data will be stored and shared.',
-        vi: 'Tôi lo cách dữ liệu cá nhân được lưu và chia sẻ.',
+        en: 'At dawn the shoreline looked nothing like a postcard: it was litter-strewn after an overnight festival.',
+        viSmall: 'Sáng sớm bãi đầy rác.',
       },
       {
-        en: 'Could you clarify which privacy settings let me limit location access?',
-        vi: 'Bạn làm rõ cài đặt nào giới hạn truy cập vị trí được không?',
+        en: 'Plastic bottles, skewer sticks and torn carrier bags were tangled among the roots of the palm trees.',
+        viSmall: 'Rác vướng rặng dừa.',
+      },
+      {
+        en: 'A small team of volunteers, wearing bright gloves, worked their way methodically along the tide line.',
+        viSmall: 'Tình nguyện viên nhặt rác.',
+      },
+      {
+        en: 'Gentle waves kept depositing fresh fragments of foam packaging onto the wet sand.',
+        viSmall: 'Sóng đưa thêm rác vào.',
+      },
+      {
+        en: 'The scene highlighted how single-use waste can overwhelm even a popular coastal resort within hours.',
+        viSmall: 'Cho thấy quy mô ô nhiễm.',
       },
     ],
-    focusLemmas: ['data', 'privacy'],
   },
   {
-    id: 'health-clinic-wait',
-    topic: 'health',
-    situationVi:
-      'Bạn đặt khám nhưng đã chờ hơn một giờ; lễ tân nói bác sĩ đang cấp cứu ca nặng.',
-    promptVi: 'Phản hồi đồng cảm bằng tiếng Anh và hỏi có thể đổi lịch hoặc khám từ xa không.',
+    id: 'peaceful-street-protest',
+    labelVi: 'Tuần hành biểu tình',
+    labelEn: 'Street protest march',
+    topicTag: 'government',
+    promptVi:
+      'Buổi chiều, đám đông mặc áo trắng tuần hành trên đại lộ, giơ bảng viết yêu cầu minh bạch ngân sách. Cảnh sát giao thông mở đường, vài người hô khẩu hiệu, phần lớn đi trật tự. Drone quay từ trên cao (tưởng tượng bạn mô tả cho người nghe radio). Kể bằng tiếng Anh.',
+    hints: [
+      'march along the avenue, hold placards calling for…',
+      'traffic police redirected vehicles; chant in unison',
+      'Register: formal/neutral (transparency, civic demonstration)',
+    ],
     modelSentences: [
       {
-        en: 'I understand the emergency case takes priority; thank you for explaining.',
-        vi: 'Tôi hiểu ca cấp cứu được ưu tiên; cảm ơn bạn giải thích.',
+        en: 'On a humid afternoon, hundreds of demonstrators in white shirts marched in an orderly column along the main avenue.',
+        viSmall: 'Đám đông tuần hành trật tự.',
       },
       {
-        en: 'Would it be possible to reschedule or have a telehealth consultation instead?',
-        vi: 'Có thể đổi lịch hoặc khám từ xa được không?',
+        en: 'They carried hand-painted placards demanding greater transparency in public spending.',
+        viSmall: 'Bảng yêu cầu minh bạch.',
       },
       {
-        en: 'Public health campaigns stress the importance of preventive care.',
-        vi: 'Chiến dịch y tế công cộng nhấn mạnh chăm sóc phòng ngừa.',
+        en: 'Traffic officers redirected cars onto side streets so the procession could move without interruption.',
+        viSmall: 'Cảnh sát mở đường.',
+      },
+      {
+        en: 'A rhythmic chant rose from the front of the crowd, though most participants walked in subdued silence.',
+        viSmall: 'Một số hô khẩu hiệu.',
+      },
+      {
+        en: 'From above, the gathering would have looked like a slow-moving river of white between the office towers.',
+        viSmall: 'Nhìn từ trên: dòng người.',
       },
     ],
-    focusLemmas: ['public health', 'preventive'],
   },
   {
-    id: 'health-diet-change',
-    topic: 'health',
-    situationVi:
-      'Bác sĩ khuyên bạn giảm đường và tăng vận động sau kết quả xét nghiệm cholesterol cao.',
-    promptVi: 'Viết 2 câu cam kết thay đổi lối sống (tiếng Anh, formal nhẹ).',
+    id: 'family-dinner-tet',
+    labelVi: 'Bữa cơm gia đình',
+    labelEn: 'Family dinner gathering',
+    topicTag: 'culture',
+    promptVi:
+      'Tối cuối tuần, cả nhà quây quần quanh bàn ăn — bác cười to kể chuyện cũ, mẹ bưng nồi canh nóng, em gái mải nhắn tin nhưng thỉnh thoảng ngẩng lên. Tivi vẫn bật tin thời sự ở góc phòng. Mô tả không khí ấm áp và chi tiết bằng tiếng Anh.',
+    hints: [
+      'gathered around the dining table; burst out laughing',
+      'steaming pot of soup; glanced up from her phone',
+      'contrasts: lively storytelling vs muted TV news',
+    ],
     modelSentences: [
       {
-        en: 'I intend to cut down on sugary drinks and walk for thirty minutes daily.',
-        vi: 'Tôi định giảm nước ngọt và đi bộ 30 phút mỗi ngày.',
+        en: 'On a lazy weekend evening the whole extended family squeezed around a rectangular dining table.',
+        viSmall: 'Cả nhà quây bàn ăn.',
       },
       {
-        en: 'Sedentary lifestyles are linked to a higher risk of cardiovascular disease.',
-        vi: 'Lối sống ít vận động gắn với nguy cơ bệnh tim mạch cao hơn.',
+        en: 'My uncle was midway through an exaggerated anecdote, and the room erupted in laughter more than once.',
+        viSmall: 'Bác kể chuyện, cười lớn.',
+      },
+      {
+        en: 'My mother edged between the chairs balancing a steaming pot of herb soup on a cloth pad.',
+        viSmall: 'Mẹ bưng canh nóng.',
+      },
+      {
+        en: 'My younger sister typed messages under the table but occasionally looked up to catch the punchline.',
+        viSmall: 'Em nhắn tin, thỉnh thoảng nghe.',
+      },
+      {
+        en: 'In the corner, a television murmured the evening news, barely audible over the clatter of bowls.',
+        viSmall: 'TV tin tức ở góc phòng.',
       },
     ],
-    focusLemmas: ['sedentary', 'cardiovascular'],
   },
   {
-    id: 'soc-volunteer-drive',
-    topic: 'society',
-    situationVi:
-      'Trung tâm cộng đồng tổ chức quyên góp quần áo mùa đông; bạn muốn tham gia nhưng chỉ rảnh cuối tuần.',
-    promptVi: 'Viết email ngắn đăng ký tình nguyện và nêu khung giờ (tiếng Anh).',
+    id: 'video-call-tech-fail',
+    labelVi: 'Họp online — lỗi kỹ thuật',
+    labelEn: 'Video call tech failure',
+    topicTag: 'technology',
+    promptVi:
+      'Buổi họp Zoom quan trọng: sếp đang nói thì màn hình bạn đứng hình, tiếng bị vọng echo, chat tràn tin "bạn còn nghe không?". Bạn cố tắt mic bật lại, router nhấp nháy đèn đỏ. Mô tả tình huống bằng tiếng Anh.',
+    hints: [
+      'froze mid-sentence; audio lag / echo; flood of messages in the chat',
+      'toggle the microphone; router blinked red',
+      'Cảm giác: embarrassing / frantic — dùng từ nhẹ: flustered',
+    ],
     modelSentences: [
       {
-        en: 'I would like to volunteer sorting donations on Saturday mornings.',
-        vi: 'Tôi muốn tình nguyện phân loại quyên góp vào sáng thứ Bảy.',
+        en: 'Halfway through a high-stakes video conference, my manager was outlining quarterly targets.',
+        viSmall: 'Họp quan trọng, sếp đang nói.',
       },
       {
-        en: 'Social inequality often widens when vulnerable groups lack winter support.',
-        vi: 'Bất bình đẳng xã hội thường nới rộng khi nhóm yếu thế thiếu hỗ trợ mùa đông.',
+        en: 'Suddenly his face froze on screen while his voice continued, delayed and distorted by a harsh echo.',
+        viSmall: 'Hình đứng, tiếng vọng.',
+      },
+      {
+        en: 'The group chat flooded with messages asking whether anyone could still hear him.',
+        viSmall: 'Chat hỏi "còn nghe không?".',
+      },
+      {
+        en: 'I flusteredly toggled my microphone off and on, staring at the router whose warning light pulsed red.',
+        viSmall: 'Tắt bật mic, router đỏ.',
+      },
+      {
+        en: 'For a few awkward minutes the meeting felt as if it were held on two different timelines.',
+        viSmall: 'Vài phút lúng túng.',
       },
     ],
-    focusLemmas: ['inequality', 'vulnerable'],
   },
   {
-    id: 'soc-neighbour-noise',
-    topic: 'society',
-    situationVi:
-      'Hàng xóm thường xuyên mở nhạc lớn sau 11 giờ đêm; bạn phải thức dậy sớm đi làm.',
-    promptVi: 'Viết lời nhắn lịch sự bằng tiếng Anh đề nghị giảm âm lượng sau giờ nhất định.',
+    id: 'job-interview-nerves',
+    labelVi: 'Phỏng vấn xin việc',
+    labelEn: 'Job interview nerves',
+    topicTag: 'work_economy',
+    promptVi:
+      'Bạn ngồi phòng họp văn phòng kính, trước mặt hai nhà tuyển dụng. Tay bạn hơi run khi mở portfolio, họ hỏi về lần bạn làm việc nhóm khó khăn. Đồng hồ treo tường tích tắc to. Trả lời bằng tiếng Anh — kể lại cảm giác và diễn biến (không cần trả lời phỏng vấn thật).',
+    hints: [
+      'glass-walled meeting room; panel of two interviewers',
+      'hands trembled slightly; wall clock ticked audibly',
+      'STAR gợi ý: situation → your reaction (nerves) → what you did',
+    ],
     modelSentences: [
       {
-        en: 'Could we keep the volume lower after eleven p.m. on weekdays?',
-        vi: 'Mình giữ âm lượng thấp sau 11 giờ tối các ngày trong tuần được không?',
+        en: 'I was seated in a glass-walled conference room facing two interviewers in matching corporate blazers.',
+        viSmall: 'Phòng kính, hai người phỏng vấn.',
       },
       {
-        en: 'I have an early shift, so a quieter evening would really help.',
-        vi: 'Tôi ca sáng sớm nên buổi tối yên sẽ giúp ích nhiều.',
+        en: 'My fingers trembled slightly as I opened the folder that contained my project portfolio.',
+        viSmall: 'Run tay mở portfolio.',
+      },
+      {
+        en: 'They leaned forward and asked me to describe a time when teamwork had broken down.',
+        viSmall: 'Hỏi về làm nhóm khó.',
+      },
+      {
+        en: 'The wall clock behind them ticked so loudly that I became hyper-aware of each passing second.',
+        viSmall: 'Đồng hồ tích tắc to.',
+      },
+      {
+        en: 'I took a slow breath and began, hoping my voice sounded steadier than I felt inside.',
+        viSmall: 'Hít thở, cố bình tĩnh.',
+      },
+      {
+        en: 'By the end of my answer, their nods suggested I had regained a measure of credibility.',
+        viSmall: 'Họ gật — có vẻ ổn hơn.',
       },
     ],
-    focusLemmas: ['community', 'neighbourhood'],
   },
   {
-    id: 'gov-public-meeting',
-    topic: 'government',
-    situationVi:
-      'Thành phố mời ý kiến về quy hoạch công viên mới; bạn lo thiếu bóng râm và chỗ đậu xe đạp.',
-    promptVi: 'Viết 2–3 câu tiếng Anh gửi buổi họp công cộng (formal).',
+    id: 'traffic-accident-witness',
+    labelVi: 'Chứng kiến tai nạn giao thông',
+    labelEn: 'Traffic accident witness',
+    topicTag: 'society',
+    promptVi:
+      'Ngã tư đông đúc, tiếng phanh gấp rồi tiếng va chạm nhẹ. Một xe máy ngã nghiêng, người lái ngồi bệt đường ôm đầu gối, ô tô con cách vài mét, tài xế bước ra hoảng hốt. Người qua đường ùa tới nhưng vẫn chừa lối. Mô tả làm nhân chứng kể lại cho cảnh sát (tiếng Anh).',
+    hints: [
+      'screech of brakes; a low-impact collision',
+      'slumped on the asphalt, cradling his knee; driver emerged in shock',
+      'bystanders rushed over but kept a clear lane',
+    ],
     modelSentences: [
       {
-        en: 'The proposal should allocate more shaded areas for elderly residents.',
-        vi: 'Đề án nên có thêm khu bóng râm cho người cao tuổi.',
+        en: 'At a congested intersection I heard brakes screech, followed by a dull metallic thud.',
+        viSmall: 'Phanh gấp rồi va nhẹ.',
       },
       {
-        en: 'Secure bicycle parking would encourage sustainable commuting.',
-        vi: 'Bãi xe đạp an toàn sẽ khuyến khích đi làm bền vững.',
+        en: 'A motorbike had toppled onto its side, spilling a plastic helmet across the asphalt.',
+        viSmall: 'Xe máy ngã, mũ văng.',
       },
       {
-        en: 'Transparent public consultation builds trust in local governance.',
-        vi: 'Lấy ý kiến công khai tạo niềm tin vào quản trị địa phương.',
+        en: 'The rider sat on the road cradling one knee, wincing but apparently still conscious.',
+        viSmall: 'Người lái ngồi ôm gối.',
+      },
+      {
+        en: 'A small car stood a few metres away; its driver stepped out, pale and visibly shaken.',
+        viSmall: 'Tài xế ô tô hoảng.',
+      },
+      {
+        en: 'Pedestrians hurried over to help, yet instinctively left space for traffic to divert around the scene.',
+        viSmall: 'Đám đông giúp nhưng chừa lối.',
       },
     ],
-    focusLemmas: ['governance', 'policy', 'consultation'],
   },
   {
-    id: 'gov-tax-question',
-    topic: 'government',
-    situationVi:
-      'Bạn nhận thư từ cơ quan thuế về khoản khấu trừ giáo dục; bạn không chắc giấy tờ đính kèm đủ chưa.',
-    promptVi: 'Viết câu hỏi ngắn (tiếng Anh) xin xác nhận tài liệu cần nộp.',
+    id: 'mid-autumn-festival-night',
+    labelVi: 'Đêm lễ hội phố cổ',
+    labelEn: 'Festival night in the old quarter',
+    topicTag: 'culture',
+    promptVi:
+      'Đêm trung thu phố cổ, lồng đèn đỏ treo san sát, trẻ em xách đèn đi theo bố mẹ, múa lân rền trống đi qua. Mùi nướng thơm từ góc ngõ, khách du lịch chụp ảnh quay video. Viết đoạn mô tả sinh động bằng tiếng Anh (Speaking Part 2 style).',
+    hints: [
+      'strings of red lanterns; lion-dance troupe, pounding drums',
+      'mouth-watering aroma from a side alley; snap photos / record videos',
+      'Nhịp câu: short sensory details + one overview sentence',
+    ],
     modelSentences: [
       {
-        en: 'Could you confirm whether tuition receipts alone satisfy the deduction requirements?',
-        vi: 'Bạn xác nhận giúp chỉ cần biên lai học phí có đủ điều kiện khấu trừ không?',
+        en: 'On Mid-Autumn night the old quarter glowed under rows of crimson lanterns that stretched from shop to shop.',
+        viSmall: 'Đèn đỏ treo khắp phố.',
       },
       {
-        en: 'I want to comply with tax regulations without submitting duplicate forms.',
-        vi: 'Tôi muốn tuân thủ quy định thuế mà không nộp trùng hồ sơ.',
+        en: 'Children trailed their parents clutching star-shaped lanterns that swung with every step.',
+        viSmall: 'Trẻ xách đèn đi theo.',
+      },
+      {
+        en: 'A lion-dance troupe edged through the crowd, its drums beating a pulse you could feel in your chest.',
+        viSmall: 'Múa lân, trống rền.',
+      },
+      {
+        en: 'A mouth-watering smell of grilled skewers drifted from a narrow alley just off the main walking street.',
+        viSmall: 'Mùi nướng từ ngõ.',
+      },
+      {
+        en: 'Tourists paused every few metres to photograph the scene, turning the lane into a river of phone screens.',
+        viSmall: 'Khách chụp ảnh quay clip.',
       },
     ],
-    focusLemmas: ['regulation', 'compliance'],
   },
   {
-    id: 'work-interview-delay',
-    topic: 'work_economy',
-    situationVi:
-      'Phỏng vấn việc làm bắt đầu trễ 20 phút vì ứng viên trước kéo dài; bạn vẫn bình tĩnh.',
-    promptVi: 'Viết 1–2 câu tiếng Anh khi được mời vào phòng (lịch sự, chuyên nghiệp).',
+    id: 'power-cut-heatwave',
+    labelVi: 'Mất điện giữa nắng nóng',
+    labelEn: 'Power cut during a heatwave',
+    topicTag: 'environment',
+    promptVi:
+      'Trưa nắng nóng đỉnh điểm, cả khu phố mất điện đột ngột. Quạt máy im bặt, tiệm tạp hóa mở cửa nhưng tủ lạnh yếu dần, hàng xóm kéo ghế ra vỉa hè ngồi trò chuyện. Mô tả tình huống và cảm giác chung bằng tiếng Anh.',
+    hints: [
+      'sudden blackout; fans whirred to a stop',
+      'corner shop stayed open; fridges losing cool air',
+      'dragged chairs onto the pavement — community coping',
+    ],
     modelSentences: [
       {
-        en: 'Thank you for fitting me in; I am ready whenever you are.',
-        vi: 'Cảm ơn đã sắp chỗ; tôi sẵn sàng khi bạn rảnh.',
+        en: 'In the middle of a blistering heatwave the neighbourhood suffered a sudden blackout without warning.',
+        viSmall: 'Trưa nóng, mất điện đột ngột.',
       },
       {
-        en: 'The labour market remains competitive for graduate roles in analytics.',
-        vi: 'Thị trường lao động vẫn cạnh tranh với vị trí tốt nghiệp ngành phân tích.',
+        en: 'Every electric fan in the street whirred to a stop, and the silence felt heavier than the humidity.',
+        viSmall: 'Quạt dừng, im bặt.',
+      },
+      {
+        en: 'Our corner shop remained open, though the owner propped the fridge door shut with a crate.',
+        viSmall: 'Tạp hóa mở, tủ lạnh yếu.',
+      },
+      {
+        en: 'Neighbours dragged plastic chairs onto the pavement and traded rumours about when power might return.',
+        viSmall: 'Kéo ghế ra vỉa hè trò chuyện.',
+      },
+      {
+        en: 'The episode reminded everyone how dependent urban life has become on a fragile electricity grid.',
+        viSmall: 'Cho thấy phụ thuộc điện lưới.',
       },
     ],
-    focusLemmas: ['labour market', 'workforce'],
-  },
-  {
-    id: 'work-salary-negotiation',
-    topic: 'work_economy',
-    situationVi:
-      'Bạn nhận offer lương thấp hơn kỳ vọng nhưng gói đào tạo hấp dẫn; HR hỏi phản hồi của bạn.',
-    promptVi: 'Viết 2 câu tiếng Anh: cảm ơn offer và đề xuất thảo luận mức lương cơ bản.',
-    modelSentences: [
-      {
-        en: 'I appreciate the training package and am keen to join the team.',
-        vi: 'Tôi trân trọng gói đào tạo và muốn gia nhập nhóm.',
-      },
-      {
-        en: 'Would there be room to adjust the base salary given my prior experience?',
-        vi: 'Có thể điều chỉnh lương cơ bản theo kinh nghiệm trước đây không?',
-      },
-    ],
-    focusLemmas: ['remuneration', 'productivity'],
-  },
-  {
-    id: 'media-fake-news',
-    topic: 'media',
-    situationVi:
-      'Bài đăng viral trên mạng xã hội khẳng định thuốc mới “chữa khỏi” bệnh; bạn thấy nguồn không rõ.',
-    promptVi: 'Viết bình luận ngắn (tiếng Anh) khuyên kiểm chứng trước khi chia sẻ.',
-    modelSentences: [
-      {
-        en: 'Please verify the claim with a credible health authority before sharing.',
-        vi: 'Hãy kiểm chứng với cơ quan y tế đáng tin trước khi chia sẻ.',
-      },
-      {
-        en: 'Misinformation spreads quickly when sensational headlines dominate feeds.',
-        vi: 'Tin sai lan nhanh khi tiêu đề giật tít chiếm newsfeed.',
-      },
-    ],
-    focusLemmas: ['misinformation', 'credible'],
-  },
-  {
-    id: 'media-podcast-review',
-    topic: 'media',
-    situationVi:
-      'Podcast bạn nghe bàn về ảnh hưởng truyền hình thực tế lên thanh thiếu niên; bạn đồng ý một phần.',
-    promptVi: 'Viết 2 câu tiếng Anh: tóm tắt quan điểm podcast và nêu ý kiến cá nhân.',
-    modelSentences: [
-      {
-        en: 'The host argued that reality shows normalise aggressive competition among teens.',
-        vi: 'Host cho rằng show thực tế bình thường hóa cạnh tranh gay gắt giữa teen.',
-      },
-      {
-        en: 'While entertaining, such programmes might distort young viewers’ expectations.',
-        vi: 'Dù giải trí, các chương trình đó có thể bóp méo kỳ vọng của khán giả trẻ.',
-      },
-    ],
-    focusLemmas: ['broadcast', 'audience'],
-  },
-  {
-    id: 'city-transport-strike',
-    topic: 'cities',
-    situationVi:
-      'Tuyến metro tạm ngưng vì đình công; bạn phải đến trung tâm thành phố trong giờ cao điểm.',
-    promptVi: 'Mô tả kế hoạch đi lại thay thế bằng 2 câu tiếng Anh.',
-    modelSentences: [
-      {
-        en: 'I will take the bus loop and allow an extra forty minutes for the commute.',
-        vi: 'Tôi sẽ đi vòng xe buýt và dự phòng thêm 40 phút đi làm.',
-      },
-      {
-        en: 'Urban infrastructure should remain resilient during labour disputes.',
-        vi: 'Hạ tầng đô thị cần chịu được sự cố khi có tranh chấp lao động.',
-      },
-    ],
-    focusLemmas: ['infrastructure', 'urbanisation'],
-  },
-  {
-    id: 'city-housing-rent',
-    topic: 'cities',
-    situationVi:
-      'Chủ nhà thông báo tăng giá thuê 15% từ tháng tới; hợp đồng còn sáu tháng.',
-    promptVi: 'Viết tin nhắn tiếng Anh hỏi căn cứ pháp lý và đề nghị thương lượng.',
-    modelSentences: [
-      {
-        en: 'Could you clarify whether this increase is permitted under our current lease?',
-        vi: 'Bạn làm rõ mức tăng có được phép theo hợp đồng hiện tại không?',
-      },
-      {
-        en: 'Rising rents in dense cities widen the gap for middle-income tenants.',
-        vi: 'Giá thuê tăng ở đô thị đông đúc làm khó thuê nhà với tầng lớp thu nhập trung bình.',
-      },
-    ],
-    focusLemmas: ['affordable housing', 'tenant'],
-  },
-  {
-    id: 'culture-festival-invite',
-    topic: 'culture',
-    situationVi:
-      'Bạn được mời lễ hội âm nhạc truyền thống; bạn muốn tham dự nhưng chưa rõ quy tắc ăn mặc.',
-    promptVi: 'Viết 2 câu tiếng Anh hỏi dress code và thời gian diễn ra chính.',
-    modelSentences: [
-      {
-        en: 'Is there a recommended dress code to show respect during the ceremony?',
-        vi: 'Có quy định trang phục để thể hiện sự tôn trọng trong nghi lễ không?',
-      },
-      {
-        en: 'Cultural heritage festivals help preserve intangible traditions for younger generations.',
-        vi: 'Lễ hội di sản giúp giữ truyền thống phi vật thể cho thế hệ trẻ.',
-      },
-    ],
-    focusLemmas: ['heritage', 'tradition'],
-  },
-  {
-    id: 'culture-museum-tour',
-    topic: 'culture',
-    situationVi:
-      'Hướng dẫn viên bảo tàng giải thích tác phẩm nghệ thuật đại diện sự giao thoa văn hóa thế kỷ trước.',
-    promptVi: 'Viết 2 câu tiếng Anh phản hồi: một câu hỏi và một nhận xét.',
-    modelSentences: [
-      {
-        en: 'How did trade routes influence the motifs in this collection?',
-        vi: 'Tuyến thương mại ảnh hưởng họa tiết trong bộ sưu tập này thế nào?',
-      },
-      {
-        en: 'The curator highlighted how cultural exchange shaped regional identity.',
-        vi: 'Người phụ trách nhấn mạnh giao lưu văn hóa định hình bản sắc vùng.',
-      },
-    ],
-    focusLemmas: ['cultural identity', 'artefact'],
   },
 ];
 
-export const DEFAULT_SCENARIO_ID = CONTEXT_SCENARIOS[0]!.id;
-
-export function scenarioById(id: string): ContextScenario | undefined {
-  return CONTEXT_SCENARIOS.find((s) => s.id === id);
-}
+export const CONTEXT_SCENARIO_BY_ID: Record<string, ContextScenario> = Object.fromEntries(
+  CONTEXT_SCENARIOS.map((scenario) => [scenario.id, scenario]),
+);
