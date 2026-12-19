@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/tech-blog/',
+  // GitHub Pages project site uses /tech-blog/ (set VITE_BASE in CI).
+  base: process.env.VITE_BASE || '/',
 });
