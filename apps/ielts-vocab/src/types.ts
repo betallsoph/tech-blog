@@ -56,10 +56,17 @@ export interface SrsCard {
   lastReviewed: string | null;
 }
 
-export interface PhotoNotes {
+export interface PhotoNoteRow {
+  /** Composite key `{photoId}::{modeId}` */
+  id: string;
+  photoId: string;
   modeId: PhotoModeId;
   notes: string;
   updatedAt: string;
+}
+
+export function photoNoteId(photoId: string, modeId: PhotoModeId): string {
+  return `${photoId}::${modeId}`;
 }
 
 export type PhotoModeId =
@@ -75,10 +82,21 @@ export interface CycleDayCheck {
   note: string;
 }
 
-export interface AppExport {
+export interface AppExportV1 {
   version: 1;
   exportedAt: string;
   srsCards: SrsCard[];
   photoNotes: Record<PhotoModeId, string>;
   cycleChecks: CycleDayCheck[];
 }
+
+export interface AppExportV2 {
+  version: 2;
+  exportedAt: string;
+  srsCards: SrsCard[];
+  /** photoId → modeId → notes */
+  photoNotes: Record<string, Partial<Record<PhotoModeId, string>>>;
+  cycleChecks: CycleDayCheck[];
+}
+
+export type AppExport = AppExportV1 | AppExportV2;
